@@ -29,12 +29,15 @@ src="https://www.facebook.com/tr?id=1156557233977888&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <script>
-// Fire the Lead event once, only for people who just submitted the form
+// Backup Lead event. The form page fires Lead the moment the form is submitted.
+// This only fires if that did not happen (lead_fired not set), and reuses the same
+// eventID from the URL so Meta counts one lead if both ever fire.
 (function(){
   try{
     var q=new URLSearchParams(location.search);
     if(q.get('submitted')==='1' && !sessionStorage.getItem('lead_fired')){
-      fbq('track','Lead',{content_name:'Agency free first month'});
+      var eid=q.get('eid');
+      fbq('track','Lead',{content_name:'Agency free first month'},eid?{eventID:eid}:undefined);
       sessionStorage.setItem('lead_fired','1');
     }
   }catch(e){ try{ fbq('track','Lead'); }catch(err){} }
