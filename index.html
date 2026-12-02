@@ -68,20 +68,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .logo-row img{display:block;width:100%;height:28px;object-fit:contain;filter:grayscale(1);opacity:.75}
 @media (min-width:900px){.logo-row{grid-template-columns:repeat(9,1fr);max-width:none;gap:28px}.logo-row img{height:32px}}
 
-/* how the free month works */
-.how{padding:44px 0 8px}
-.how h2{font-size:clamp(25px,5vw,36px);font-weight:800;text-align:center;margin-bottom:18px}
-.how-steps{list-style:none;display:grid;gap:12px;counter-reset:s;margin-bottom:16px}
-.how-steps li{position:relative;padding:16px 16px 16px 62px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-.how-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif}
-.how-steps b{display:block;color:var(--ink)}
-.how-steps span{font-size:15px;color:var(--ink-soft)}
-.who-pays{display:grid;gap:8px;margin-bottom:20px}
-.who-pays div{background:var(--bg-alt);border-radius:12px;padding:12px 14px}
-.who-pays b{display:block;color:var(--ink);font-size:15px}
-.who-pays span{font-size:15px;color:var(--ink-soft)}
-@media (min-width:700px){.who-pays{grid-template-columns:repeat(2,1fr)}}
-
 /* case studies */
 .cases{padding:52px 0}
 .cases > .wrap > h2{font-size:clamp(25px,5vw,36px);font-weight:800;text-align:center;margin-bottom:8px}
@@ -180,23 +166,6 @@ dialog.lb::backdrop{background:rgba(10,16,32,.85)}
     </div>
   </div>
 </div>
-
-<!-- HOW THE FREE MONTH WORKS -->
-<section class="how">
-  <div class="narrow">
-    <h2>How the Free Month Works</h2>
-    <ol class="how-steps">
-      <li><b>You fill in the form</b><span>We message you on WhatsApp within 24 hours to learn about your client and their offer.</span></li>
-      <li><b>You give us access</b><span>Add us to your GHL and your client's Meta and Google ad accounts.</span></li>
-      <li><b>We go live in 7 days</b><span>Your client's lead gen ads and AI appointment booking run under your agency name. Your client never sees our name.</span></li>
-    </ol>
-    <div class="who-pays">
-      <div><b>You pay us</b><span>$0 for the first 30 days</span></div>
-      <div><b>After day 30</b><span>Keep going or walk away. No contract.</span></div>
-    </div>
-    <a class="btn" href="#start">Claim My Free First Month</a>
-  </div>
-</section>
 
 <!-- CASE STUDIES -->
 <section class="cases">
