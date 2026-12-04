@@ -277,22 +277,18 @@ var setWaCountry=function(done){
         if(/email/i.test(t)) email=val(f);
         if(/whatsapp|phone/i.test(t)) phone=val(f).replace(/[^\d]/g,'');
       }); }catch(err){}
-      // Fire Lead here, on this page, the moment Tally confirms the submit.
-      // Before, Lead only fired after the redirect to the thank-you page, so a blocked
-      // or interrupted redirect lost the lead. The thank-you page now only fires as a
-      // backup (it checks lead_fired), and both use the same eventID so Meta counts one.
-      var eid='lead_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+      // Lead fires ONLY on the thank-you page. Firing it here does not work: Tally
+      // redirects the page the moment the form is submitted, which cancels the request.
+      // Here we only hand the contact details to the thank-you page (sessionStorage, same
+      // site, never in the URL) so its pixel can match the lead to the person who clicked.
       try{
-        if(!sessionStorage.getItem('lead_fired')){
-          var am={}; if(email) am.em=email.trim().toLowerCase(); if(phone) am.ph=phone;
-          if(name){ am.fn=name.trim().split(' ')[0].toLowerCase(); }
-          fbq('init','1156557233977888',am);
-          fbq('track','Lead',{content_name:'Agency free first month'},{eventID:eid});
-          sessionStorage.setItem('lead_fired','1');
-        }
-      }catch(err){ try{ fbq('track','Lead',{content_name:'Agency free first month'},{eventID:eid}); }catch(e2){} }
-      var url='thank-you.html?submitted=1&eid='+eid+(name?'&name='+encodeURIComponent(name.split(' ')[0]):'')+(location.search?'&'+location.search.slice(1):'');
-      setTimeout(function(){ window.location.href=url; }, 900);
+        var am={}; if(email) am.em=email.trim().toLowerCase(); if(phone) am.ph=phone;
+        if(name){ am.fn=name.trim().split(' ')[0].toLowerCase(); }
+        sessionStorage.setItem('lead_am', JSON.stringify(am));
+      }catch(err){}
+      var sid=(msg.payload && (msg.payload.id || msg.payload.submissionId || msg.payload.responseId)) || '';
+      var url='thank-you.html?submitted=1'+(sid?'&sid='+encodeURIComponent(sid):'')+(name?'&name='+encodeURIComponent(name.split(' ')[0]):'')+(location.search?'&'+location.search.slice(1):'');
+      setTimeout(function(){ window.location.href=url; }, 400);
     }
   });
 })();

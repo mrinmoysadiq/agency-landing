@@ -21,7 +21,9 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1156557233977888');
+// Advanced matching: contact details the form page saved for this tab (never in the URL).
+var leadAm={}; try{ leadAm=JSON.parse(sessionStorage.getItem('lead_am')||'{}')||{}; }catch(e){}
+fbq('init', '1156557233977888', leadAm);
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -29,15 +31,15 @@ src="https://www.facebook.com/tr?id=1156557233977888&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <script>
-// Backup Lead event. The form page fires Lead the moment the form is submitted.
-// This only fires if that did not happen (lead_fired not set), and reuses the same
-// eventID from the URL so Meta counts one lead if both ever fire.
+// The ONE place the Lead event fires, for people who just submitted the form.
+// Once per tab. The Tally submission ID is the eventID, so if the page loads twice
+// for the same submission, Meta counts it once.
 (function(){
   try{
     var q=new URLSearchParams(location.search);
     if(q.get('submitted')==='1' && !sessionStorage.getItem('lead_fired')){
-      var eid=q.get('eid');
-      fbq('track','Lead',{content_name:'Agency free first month'},eid?{eventID:eid}:undefined);
+      var sid=q.get('sid');
+      fbq('track','Lead',{content_name:'Agency free first month'},sid?{eventID:'lead_'+sid}:undefined);
       sessionStorage.setItem('lead_fired','1');
     }
   }catch(e){ try{ fbq('track','Lead'); }catch(err){} }
